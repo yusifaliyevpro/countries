@@ -89,13 +89,13 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@types/node": "24.19.4",
+    "@types/node": "24.19.5",
     "dotenv": "18.0.10",
     "greenly": "1.4.0",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
-    "tsdown": "0.23.9",
+    "tsdown": "0.23.10",
     "typescript": "7.0.2",
     "unplugin-unused": "0.6.0",
     "vitest": "5.1.2"
