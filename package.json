@@ -91,7 +91,7 @@
   "devDependencies": {
     "@types/node": "24.19.5",
     "dotenv": "18.0.10",
-    "greenly": "1.4.0",
+    "greenly": "1.6.0",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009",
