@@ -10,6 +10,7 @@ import { REGIONS } from "../src/data/regions";
 import { SUBREGIONS } from "../src/data/subregions";
 import { SUPPORTED_TRANSLATION_KEYS } from "../src/data/translation_keys";
 import { loadAllCountries } from "./all-countries";
+import { findDrift, warnDrift } from "./drift";
 
 // The actual values present in the live country data, collected once.
 const actual = {
@@ -55,7 +56,8 @@ beforeAll(async () => {
   }
 }, 30_000);
 
-const datasets = [
+// These only back autocomplete (`LiteralUnion` types), so drift warns.
+const autocompleteOnly = [
   { label: "ALPHA_2_CODES", file: ALPHA_2_CODES },
   { label: "ALPHA_3_CODES", file: ALPHA_3_CODES },
   { label: "CCN3_CODES", file: CCN3_CODES },
@@ -64,22 +66,19 @@ const datasets = [
   { label: "CURRENCIES", file: CURRENCIES },
   { label: "LANGUAGES", file: LANGUAGES },
   { label: "SUPPORTED_TRANSLATION_KEYS", file: SUPPORTED_TRANSLATION_KEYS },
+] as const;
+
+// `countrySchema` rejects values outside these lists, so drift breaks users and must fail.
+const schemaBacked = [
   { label: "REGIONS", file: REGIONS },
   { label: "SUBREGIONS", file: SUBREGIONS },
 ] as const;
 
-// Each `src/data` constant must match the live country data exactly — including
-// casing — in both directions: an entry we list that the API doesn't have is
-// stale; a value the API has that we didn't list is missing. Either one fails.
-test.each(datasets)("$label is in sync with the live country data", ({ label, file }) => {
-  const listed = new Set<string>(file);
-  const present = actual[label];
+test.each(autocompleteOnly)("$label is compared with the live country data", ({ label, file }) => {
+  expect(actual[label].size).toBeGreaterThan(0);
+  warnDrift(findDrift(label, file, actual[label]));
+});
 
-  const missing = [...present].filter((value) => !listed.has(value)).toSorted();
-  const stale = [...listed].filter((value) => !present.has(value)).toSorted();
-
-  const problems: string[] = [];
-  if (missing.length) problems.push(`MISSING from src/data/ (present in API, not listed): ${missing.join(", ")}`);
-  if (stale.length) problems.push(`STALE in src/data/ (listed, but absent from API): ${stale.join(", ")}`);
-  expect(problems).toEqual([]);
+test.each(schemaBacked)("$label is in sync with the live country data", ({ label, file }) => {
+  expect(findDrift(label, file, actual[label])).toEqual([]);
 });
