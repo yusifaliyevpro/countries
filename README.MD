@@ -494,8 +494,8 @@ The `fields` parameter selects **top-level** properties of `Country` and gives a
 
 - `names`: common, official, alternates, native and translations
 - `codes`: alpha_2, alpha_3, ccn3, cioc, fifa, fips, gec
-- `capitals`: array of `{ name, coordinates, attributes }`
-- `flag`: description, emoji, html_entity, unicode, url_png, url_svg, colors (`{ dominant, prominent, palette, swatches }`)
+- `capitals`: array of `{ name, coordinates, attributes, timezone }`
+- `flag`: description, emoji, html_entity, unicode, url_png, url_svg, adopted, aspect_ratio, proportions, colors (`{ dominant, prominent, palette, swatches }`)
 - `region`, `subregion`
 - `area`: `{ kilometers, miles }`
 - `borders`, `calling_codes`, `continents`, `timezones`, `tlds`, `assets`
@@ -506,6 +506,7 @@ The `fields` parameter selects **top-level** properties of `Country` and gives a
 - `date`: academic / fiscal year start, start_of_week
 - `demonyms`: per-language `{ f, m }`
 - `economy`: gini_coefficient
+- `elections`: head_of_state and legislature, each `{ last, next, term }`
 - `government_type`, `landlocked`, `population`
 - `languages`: array of language objects
 - `leaders`: (paid plans only)
