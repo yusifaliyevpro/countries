@@ -17,6 +17,14 @@ const localizedName = z.strictObject({ common: z.string(), official: z.string() 
 type LocalizedName = z.infer<typeof localizedName>;
 const coordinates = z.strictObject({ lat: z.number(), lng: z.number() });
 const dayMonth = z.strictObject({ day: z.number(), month: z.number() });
+const election = z.strictObject({
+  /** Date of the last election (`YYYY-MM-DD`). */
+  last: z.union([z.string(), z.null()]),
+  /** Date of the next election, `YYYY-MM-DD` or just `YYYY-MM`. */
+  next: z.union([z.string(), z.null()]),
+  /** Term length as an ISO 8601 duration, e.g. `"P5Y"`. */
+  term: z.union([z.string(), z.null()]),
+});
 
 /**
  * Runtime schema for a country as returned by the REST Countries **v5** API,
@@ -59,9 +67,17 @@ export const countrySchema = z.strictObject({
         legislative: z.boolean(),
         primary: z.boolean(),
       }),
+      /** IANA time zone, e.g. `"Asia/Baku"`. */
+      timezone: z.string(),
     }),
   ),
   flag: z.strictObject({
+    /** Adoption date: `YYYY-MM-DD`, `YYYY-MM` or `YYYY`. `""` when unknown. */
+    adopted: z.string(),
+    /** Width divided by height, e.g. `1.5`. */
+    aspect_ratio: z.number(),
+    /** Height-to-width ratio, e.g. `"2:3"`. */
+    proportions: z.string(),
     colors: z.strictObject({
       /** Dominant flag color as a hex string. `""` for countries without a flag. */
       dominant: z.string(),
@@ -116,6 +132,7 @@ export const countrySchema = z.strictObject({
   }),
   demonyms: z.record(z.string(), z.strictObject({ f: z.string(), m: z.string() })),
   economy: z.strictObject({ gini_coefficient: z.record(z.string(), z.number()) }),
+  elections: z.strictObject({ head_of_state: election, legislature: election }),
   government_type: z.string(),
   landlocked: z.boolean(),
   languages: z.array(
